@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My Favorite Place: Japan</title>
+<meta name="claude:search" content="A single-page student website about Japan as a favorite place. It has a home section, an About section on location, history and personal reasons, a gallery of six captioned illustrations with hover effects, and a contact form. Styled in red, cream and charcoal like a Japanese travel guide.">
+<style>
+:root{--bg:#fbf7f0;--surface:#fff;--text:#2a2a2e;--muted:#6b6b72;--accent:#c1272d;--accent-text:#fff;--line:#e6ddd0;--hero:#2a2a2e;--hero-text:#fbf7f0;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17171a;--surface:#222226;--text:#f1ece4;--muted:#a8a8b0;--accent:#e5484d;--accent-text:#fff;--line:#38383e;--hero:#0e0e10;--hero-text:#f1ece4;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17171a;--surface:#222226;--text:#f1ece4;--muted:#a8a8b0;--accent:#e5484d;--accent-text:#fff;--line:#38383e;--hero:#0e0e10;--hero-text:#f1ece4;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Georgia,"Times New Roman",serif;line-height:1.7}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--hero);z-index:10}
+img{max-width:100%;display:block}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+header{background:var(--hero);color:var(--hero-text);text-align:center;padding:36px 20px 28px}
+.logo{display:inline-block;font-family:system-ui,sans-serif;font-weight:800;letter-spacing:.15em;background:var(--accent);color:var(--accent-text);padding:6px 16px;border-radius:50px;font-size:1rem}
+header h1{margin:14px 0 4px;font-size:clamp(1.9rem,5vw,3rem)}
+header p{margin:0;opacity:.8;font-style:italic}
+nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--surface);border-bottom:2px solid var(--accent);z-index:5}
+nav ul{list-style:none;margin:0;padding:0;display:flex;justify-content:center;flex-wrap:wrap}
+nav a{display:block;padding:14px 22px;font-family:system-ui,sans-serif;font-weight:600;color:var(--text);text-decoration:none}
+nav a:hover,nav a:focus-visible{color:var(--accent);background:var(--bg)}
+section{padding:56px 0}
+section h2{font-size:2rem;margin:0 0 20px;border-left:6px solid var(--accent);padding-left:14px}
+.home-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+.home-grid img{border-radius:12px;width:100%;aspect-ratio:4/3;object-fit:cover}
+.welcome{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--accent);padding:14px 18px;border-radius:8px;font-weight:bold}
+#about{background:var(--surface);border-block:1px solid var(--line)}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+.gallery figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:transform .3s,box-shadow .3s}
+.gallery .frame{overflow:hidden}
+.gallery img{width:100%;height:210px;object-fit:cover;transition:transform .4s,filter .4s}
+.gallery figure:hover{transform:translateY(-6px);box-shadow:0 12px 24px rgba(0,0,0,.25)}
+.gallery figure:hover img{transform:scale(1.12);filter:brightness(1.1) saturate(1.2)}
+.gallery figcaption{padding:12px 14px;text-align:center;font-size:.95rem;color:var(--muted)}
+form{max-width:600px;background:var(--surface);border:1px solid var(--line);padding:24px;border-radius:12px}
+label{display:block;font-family:system-ui,sans-serif;font-weight:600;margin:14px 0 6px}
+input,textarea{width:100%;padding:10px 12px;font:inherit;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:8px}
+input:focus,textarea:focus{outline:2px solid var(--accent);border-color:var(--accent)}
+.btns{margin-top:20px;display:flex;gap:12px}
+button{font-family:system-ui,sans-serif;font-weight:700;padding:10px 24px;border-radius:8px;border:2px solid var(--accent);cursor:pointer}
+button[type=submit]{background:var(--accent);color:var(--accent-text)}
+button[type=reset]{background:transparent;color:var(--accent)}
+button:hover{opacity:.85}
+#status{margin-top:14px;font-weight:bold;color:var(--accent)}
+footer{background:var(--hero);color:var(--hero-text);text-align:center;padding:28px 20px;font-family:system-ui,sans-serif;font-size:.9rem}
+footer p{margin:4px 0}
+@media(max-width:700px){.home-grid{grid-template-columns:1fr}nav a{padding:12px 14px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo" aria-label="Website logo">日本 NIHON</div>
+  <h1>My Favorite Place: Japan</h1>
+  <p>The Land of the Rising Sun, where tradition meets tomorrow</p>
+</header>
+
+<nav aria-label="Main navigation">
+  <ul>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<main>
+  <section id="home">
+    <div class="wrap">
+      <h2>Home</h2>
+      <div class="home-grid">
+        <div>
+          <p>Japan is an island nation in East Asia known for snow-capped mountains, ancient temples, neon-lit cities and food that is a joy to eat. It is the place I would return to again and again.</p>
+          <p class="welcome">Welcome, or <em>youkoso</em>! Come explore why Japan has my heart.</p>
+        </div>
+        <figure style="margin:0">
+          <img src="C:\vscode shenanigans\japan-website\images\Japan.jpg" width="400" height="300">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <article>
+        <h2>About</h2>
+        <h3>Location</h3>
+        <p>Japan is an archipelago in the Pacific Ocean, off the eastern coast of Asia. It has four main islands: Hokkaido, Honshu, Shikoku and Kyushu. It also has thousands of smaller ones. Its capital, Tokyo, is one of the largest cities in the world. Other well-known cities include Kyoto, Osaka and Hiroshima.</p>
+        <h3>History</h3>
+        <p>Japan’s history stretches back thousands of years. Kyoto served as the imperial capital for over a thousand years and still keeps its temples, shrines and geisha districts. Samurai ruled during the feudal era, and for over two centuries the country was largely closed to the outside world. In 1868 the Meiji Restoration opened Japan to rapid modernization, and after World War II it rebuilt into a global leader in technology, culture and design.</p>
+        <h3>Why I Like It</h3>
+        <p>I love Japan because it balances the old and the new so well. You can walk past a quiet shrine in the morning and ride a bullet train in the afternoon. The people are polite and thoughtful, the cities are clean and safe, and every season brings something special, from cherry blossoms in spring to red maple leaves in autumn.</p>
+        <p>The food is another big reason: fresh sushi, warm ramen, takoyaki and matcha sweets. Most of all, Japan inspires me to appreciate small details, to respect others and to keep learning.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="wrap">
+      <h2>Gallery</h2>
+      <div class="gallery">
+        <figure><div class="frame"><img src="C:\vscode shenanigans\japan-website\images\Fuji lawson 4k wallpaper.jpg" width="400" height="300"></div><figcaption>Mount Fuji, Japan’s tallest peak</figcaption></figure>
+        <figure><div class="frame"><img src="C:\vscode shenanigans\japan-website\images\Fushimi Inari Shrine, Kyoto _ The Most Beautiful Shrine in Japan 🇯🇵.jpg" width="400" height="300"></div><figcaption>A red torii gate at a Shinto shrine</figcaption></figure>
+        <figure><div class="frame"><img src="C:\vscode shenanigans\japan-website\images\Sakura.jpg" width="400" height="300"></div><figcaption>Sakura (cherry blossoms) in spring</figcaption></figure>
+        <figure><div class="frame"><img src="C:\vscode shenanigans\japan-website\images\Top 25 Things to do in Tokyo.jpg" width="400" height="300"></div><figcaption>A traditional pagoda in Kyoto</figcaption></figure>
+        <figure><div class="frame"><img src="C:\vscode shenanigans\japan-website\images\Tokyo Japan skyline full res_ _6000x4000.jpg" width="400" height="300"></div><figcaption>Tokyo skyline glowing at night</figcaption></figure>
+        <figure><div class="frame"><img src="C:\vscode shenanigans\japan-website\images\Arashiyama Bamboo Grove.jpg" width="400" height="300"></div><figcaption>The peaceful bamboo grove of Arashiyama</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <h2>Contact</h2>
+      <form id="contactForm">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" required>
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required>
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="5" required></textarea>
+        <div class="btns">
+          <button type="submit">Submit</button>
+          <button type="reset">Reset</button>
+        </div>
+        <p id="status" role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p><strong>Aguila, Kier P.</strong> | 1CS-B</p>
+  <p>© 2026 Aguila, Kier. All rights reserved.</p>
+  <p>Current Year: <time datetime="2026">2026</time></p>
+</footer>
+
+<script>
+function mk(top,bot,body){
+  return 'data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+top+'"/><stop offset="1" stop-color="'+bot+'"/></linearGradient></defs><rect width="400" height="300" fill="url(#g)"/>'+body+'</svg>');
+}
+var S={
+fuji:mk('#f6a98b','#ffe3c9','<circle cx="300" cy="90" r="34" fill="#e5484d"/><polygon points="40,260 200,80 360,260" fill="#4c6a9c"/><polygon points="165,125 200,80 235,125 215,118 200,132 185,118" fill="#fff"/><rect y="255" width="400" height="45" fill="#2f5d50"/>'),
+torii:mk('#ffd6a5','#fff1d6','<rect x="110" y="100" width="22" height="170" fill="#c1272d"/><rect x="268" y="100" width="22" height="170" fill="#c1272d"/><rect x="85" y="80" width="230" height="20" rx="4" fill="#c1272d"/><rect x="100" y="115" width="200" height="12" fill="#8f1d22"/><rect y="265" width="400" height="35" fill="#6b7f5c"/>'),
+sakura:mk('#bfe3ff','#fde7ef','<rect x="190" y="150" width="22" height="130" fill="#5b3a29"/><circle cx="200" cy="120" r="70" fill="#f9a8c4"/><circle cx="145" cy="150" r="45" fill="#f48fb1"/><circle cx="255" cy="150" r="45" fill="#f48fb1"/><circle cx="200" cy="80" r="35" fill="#fbc4d8"/><rect y="270" width="400" height="30" fill="#7cb47c"/>'),
+pagoda:mk('#9ec5e8','#e8f1fa','<rect x="175" y="60" width="50" height="14" fill="#5b3a29"/><polygon points="130,110 200,70 270,110" fill="#3b3b4f"/><rect x="165" y="110" width="70" height="30" fill="#c1272d"/><polygon points="110,160 200,120 290,160" fill="#3b3b4f"/><rect x="155" y="160" width="90" height="35" fill="#c1272d"/><polygon points="90,215 200,170 310,215" fill="#3b3b4f"/><rect x="145" y="215" width="110" height="45" fill="#c1272d"/><rect y="260" width="400" height="40" fill="#5f8f5f"/>'),
+tokyo:mk('#1a1a4a','#6a3d8f','<circle cx="320" cy="60" r="22" fill="#fff6c9"/><g fill="#14142e"><rect x="30" y="140" width="50" height="160"/><rect x="90" y="90" width="45" height="210"/><rect x="145" y="160" width="55" height="140"/><rect x="210" y="70" width="40" height="230"/><rect x="260" y="130" width="60" height="170"/><rect x="330" y="170" width="50" height="130"/></g><g fill="#ffd45e"><rect x="100" y="110" width="6" height="8"/><rect x="115" y="140" width="6" height="8"/><rect x="220" y="95" width="6" height="8"/><rect x="232" y="130" width="6" height="8"/><rect x="45" y="165" width="6" height="8"/><rect x="275" y="155" width="6" height="8"/><rect x="295" y="190" width="6" height="8"/><rect x="160" y="185" width="6" height="8"/></g>'),
+bamboo:mk('#cfe9c0','#8fc482','<g fill="#3f8a4a"><rect x="40" y="0" width="22" height="300"/><rect x="120" y="0" width="26" height="300"/><rect x="210" y="0" width="22" height="300"/><rect x="290" y="0" width="28" height="300"/><rect x="360" y="0" width="20" height="300"/></g><g fill="#2c6a37"><rect x="36" y="80" width="30" height="6"/><rect x="36" y="190" width="30" height="6"/><rect x="116" y="130" width="34" height="6"/><rect x="116" y="240" width="34" height="6"/><rect x="206" y="60" width="30" height="6"/><rect x="206" y="170" width="30" height="6"/><rect x="286" y="100" width="36" height="6"/><rect x="286" y="220" width="36" height="6"/></g>')
+};
+document.querySelectorAll('img[data-scene]').forEach(function(i){i.src=S[i.dataset.scene];});
+document.getElementById('contactForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var n=document.getElementById('name').value;
+  document.getElementById('status').textContent='Thank you, '+n+'! Your message has been received. Arigatou!';
+  this.reset();
+});
+document.getElementById('contactForm').addEventListener('reset',function(){
+  document.getElementById('status').textContent='';
+});
+</script>
+</body>
+</html>
